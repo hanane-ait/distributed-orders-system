@@ -11,8 +11,23 @@ spring:
 
   cloud:
     gateway:
-      routes:
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:4200"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - "*"
+            maxAge: 3600
 
+      routes:
         # CUSTOMER SERVICE
         - id: customer-service
           uri: lb://CUSTOMER-SERVICE
@@ -36,6 +51,12 @@ spring:
           uri: lb://ORDER-SERVICE
           predicates:
             - Path=/orders/**
+
+        # ANALYTICS SERVICE
+        - id: analytics-service
+          uri: lb://ANALYTICS-SERVICE
+          predicates:
+            - Path=/analytics/**
 
 eureka:
   client:
