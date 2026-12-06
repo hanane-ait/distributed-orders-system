@@ -1,0 +1,7 @@
+
+app:
+  message: "Configuration centralisee depuis Config Server"
+
+project:
+  name: distributed-orders-system
+  version: 1.0.0
