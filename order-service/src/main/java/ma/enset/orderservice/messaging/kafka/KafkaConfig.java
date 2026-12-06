@@ -1,3 +1,4 @@
+
 package ma.enset.orderservice.messaging.kafka;
 
 import org.apache.kafka.clients.producer.ProducerConfig;
@@ -25,7 +26,7 @@ public class KafkaConfig {
 
         config.put(
                 ProducerConfig.BOOTSTRAP_SERVERS_CONFIG,
-                "localhost:9092"
+                "localhost:9093"
         );
 
         config.put(
