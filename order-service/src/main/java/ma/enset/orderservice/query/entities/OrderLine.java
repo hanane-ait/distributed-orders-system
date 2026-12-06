@@ -1,11 +1,17 @@
+
 package ma.enset.orderservice.query.entities;
 
 import jakarta.persistence.*;
 
-import lombok.*;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.math.BigDecimal;
-import com.fasterxml.jackson.annotation.JsonIgnore;
+
 @Entity
 @Table(name = "order_lines")
 @Getter
@@ -24,9 +30,9 @@ public class OrderLine {
     private BigDecimal unitPrice;
 
     private BigDecimal discount;
+
     @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "order_id")
     private Order order;
-
 }

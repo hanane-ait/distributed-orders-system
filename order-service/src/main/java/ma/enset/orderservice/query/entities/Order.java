@@ -1,8 +1,12 @@
+
 package ma.enset.orderservice.query.entities;
 
 import jakarta.persistence.*;
 
-import lombok.*;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
 
 import ma.enset.orderservice.enums.OrderStatus;
 
